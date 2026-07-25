@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Diana Santacruz - Diseñadora de Uñas</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --rose-gold-light: #fbe5e1;
+            --rose-gold: #c58d84;
+            --rose-gold-dark: #8a4e47;
+            --rose-gold-metallic: linear-gradient(135deg, #b87b73 0%, #fbe3dc 35%, #a6655c 70%, #e6beb2 100%);
+            --rose-gold-border: linear-gradient(135deg, #e3b0a8 0%, #8a4e47 100%);
+            --text-rose: #683b35;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #121212;
+            color: #4a3834;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .font-serif-title {
+            font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+        }
+
+        /* Mobile Container Simulation for Desktop view */
+        .mobile-container {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            max-height: 932px;
+            background: #fdf8f6;
+            position: relative;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 640px) {
+            .mobile-container {
+                max-height: 100vh;
+                border-radius: 0;
+            }
+        }
+
+        @media (min-width: 641px) {
+            .mobile-container {
+                border-radius: 40px;
+                border: 8px solid #2d2a2a;
+                margin: 20px 0;
+            }
+        }
+
+        /* Marble Background Overlay */
+        .marble-bg {
+            background-color: #fdf5f2;
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(247, 214, 206, 0.6) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(224, 180, 172, 0.4) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(255, 245, 242, 0.8) 0px, transparent 50%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 800 800'%3E%3Cpath fill='none' stroke='%23e0a39a' stroke-width='1.2' stroke-opacity='0.15' d='M-100 200 Q 150 300 300 100 T 700 400 T 900 200'/%3E%3Cpath fill='none' stroke='%23b76e79' stroke-width='0.8' stroke-opacity='0.12' d='M0 600 Q 250 400 450 700 T 850 500'/%3E%3C/svg%3E");
+            background-size: cover;
+            background-attachment: local;
+        }
+
+        /* Metallic Text Effect */
+        .text-rose-gold-metallic {
+            background: linear-gradient(135deg, #8a4840 0%, #cb8c82 30%, #c58c7b 50%, #a66055 75%, #69332c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Custom Button Styling matching image */
+        .pill-button {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(252, 242, 239, 0.9) 100%);
+            border: 1.5px solid #dcaea4;
+            border-radius: 9999px;
+            box-shadow: 0 4px 15px rgba(184, 123, 115, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .pill-button:hover, .pill-button:active {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(184, 123, 115, 0.25), inset 0 1px 0 rgba(255, 255, 255, 1);
+            border-color: #b86e63;
+        }
+
+        /* Metallic Circular Icon Badge */
+        .icon-badge {
+            background: linear-gradient(135deg, #c48c83 0%, #e8c4bc 40%, #a3655a 70%, #7d443a 100%);
+            box-shadow: 0 3px 8px rgba(138, 78, 71, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+            border: 1px solid #f2d2ca;
+        }
+
+        /* Smooth Ripple Effect */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Custom Scrollbar */
+        .mobile-container::-webkit-scrollbar {
+            width: 4px;
+        }
+        .mobile-container::-webkit-scrollbar-thumb {
+            background: #e2b3aa;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container marble-bg flex flex-col justify-between pb-8 select-none">
+        
+        <!-- TOP HERO IMAGE SECTION -->
+        <div class="relative w-full h-72 overflow-hidden rounded-b-[40px] shadow-sm">
+            <!-- Nails Background Image with Fallback -->
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=800&auto=format&fit=crop" 
+                 alt="Camila Malveira Nails" 
+                 class="w-full h-full object-cover object-center scale-105 transition-transform duration-700 hover:scale-100"
+                 onerror="this.onerror=null; this.src='https://placehold.co/600x400/e8c4bc/7d443a?text=Camila+Malveira+Nails';" />
+            
+            <!-- Soft Gradient Overlay blending into body marble background -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#fdf5f2]"></div>
+        </div>
+
+        <!-- MAIN BRANDING & INTERACTIVE CONTENT -->
+        <div class="px-6 flex flex-col items-center text-center -mt-10 z-10">
+            
+
+            <!-- LOGO MONOGRAM (DS) -->
+            <div class="mb-2 mt-20">
+                <div class="w-20 h-20 rounded-full flex items-center justify-center p-1 bg-gradient-to-br from-[#e8c4bc] via-[#a3655a] to-[#69332c] shadow-lg">
+                    <div class="w-full h-full bg-[#fdf8f6] rounded-full flex items-center justify-center border border-[#fbe3dc]">
+                        <svg class="w-25 h-25" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Stylized DS Monogram SVG for Diana Santacruz -->
+                            <text x="50" y="59" text-anchor="middle" font-family="'Cormorant Garamond', 'Playfair Display', serif" font-size="42" font-weight="700" fill="url(#roseGoldGrad)" letter-spacing="-1">DS</text>
+                            <defs>
+                                <linearGradient id="roseGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#8a4840" />
+                                    <stop offset="40%" stop-color="#cb8c82" />
+                                    <stop offset="70%" stop-color="#fbe3dc" />
+                                    <stop offset="100%" stop-color="#69332c" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NAME & TITLE -->
+            <h1 class="text-3xl font-serif-title font-semibold tracking-wide text-rose-gold-metallic drop-shadow-sm">
+                Diana Santacruz
+            </h1>
+            
+            <div class="flex items-center justify-center my-2.5 w-full max-w-[280px]">
+                <div class="h-[1px] bg-gradient-to-r from-transparent via-[#c58d84] to-transparent flex-grow"></div>
+                <span class="px-3 text-[10px] tracking-[0.2em] font-medium text-[#8a4e47] uppercase">
+                    Diseño de Uñas
+                </span>
+                <div class="h-[1px] bg-gradient-to-r from-transparent via-[#c58d84] to-transparent flex-grow"></div>
+            </div>
+
+            <!-- WELCOME SUBTITLE -->
+            <div class="mt-3 mb-6">
+                <h2 class="text-lg font-serif-title tracking-wider font-semibold text-[#7d443a] uppercase">
+                    Bienvenida
+                </h2>
+                <p class="text-[10px] tracking-widest text-[#a8736b] uppercase font-light">
+                    Toca un boton para interactuar
+                </p>
+            </div>
+
+            <!-- INTERACTIVE BUTTONS MENU -->
+            <div class="w-full space-y-4 max-w-xs">
+                
+                <!-- BUTTON 1: AGENDAMENTO (Appointment Booking) -->
+                <button onclick="openModal('bookingModal')" class="pill-button w-full py-2.5 px-3 flex items-center justify-between group">
+                    <div class="icon-badge w-11 h-11 rounded-full flex items-center justify-center text-white text-lg flex-shrink-0">
+                        <!-- Custom Nail Polish / Finger Icon SVG -->
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v6" />
+                            <path d="M9 8h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z" />
+                            <path d="M10 13h4" />
+                        </svg>
+                    </div>
+                    <span class="flex-grow text-center text-sm font-semibold tracking-wider text-[#69332c] group-hover:text-[#8a4840] uppercase pr-4">
+                        Agendar Cita
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-xs text-[#c48c83] opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+                </button>
+
+                <!-- BUTTON 2: SERVIÇOS & PREÇOS -->
+                <button onclick="openModal('servicesModal')" class="pill-button w-full py-2.5 px-3 flex items-center justify-between group">
+                    <div class="icon-badge w-11 h-11 rounded-full flex items-center justify-center text-white text-lg flex-shrink-0">
+                        <i class="fa-solid fa-gem text-base"></i>
+                    </div>
+                    <span class="flex-grow text-center text-sm font-semibold tracking-wider text-[#69332c] group-hover:text-[#8a4840] uppercase pr-4">
+                        Servicios y Precios
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-xs text-[#c48c83] opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+                </button>
+
+                <!-- BUTTON 3: GALERIA / PORTFÓLIO -->
+                <button onclick="openModal('galleryModal')" class="pill-button w-full py-2.5 px-3 flex items-center justify-between group">
+                    <div class="icon-badge w-11 h-11 rounded-full flex items-center justify-center text-white text-lg flex-shrink-0">
+                        <i class="fa-solid fa-camera text-base"></i>
+                    </div>
+                    <span class="flex-grow text-center text-sm font-semibold tracking-wider text-[#69332c] group-hover:text-[#8a4840] uppercase pr-4">
+                        Galería de Trabajos
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-xs text-[#c48c83] opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+                </button>
+
+                <!-- BUTTON 4: FACEBOOK / REDES SOCIALES -->
+                <button onclick="openModal('socialModal')" class="pill-button w-full py-2.5 px-3 flex items-center justify-between group">
+                    <div class="icon-badge w-11 h-11 rounded-full flex items-center justify-center text-white text-lg flex-shrink-0">
+                        <i class="fa-brands fa-facebook-f text-lg"></i>
+                    </div>
+                    <span class="flex-grow text-center text-sm font-semibold tracking-wider text-[#69332c] group-hover:text-[#8a4840] uppercase pr-4">
+                        Redes Sociales
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-xs text-[#c48c83] opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+                </button>
+
+                <!-- BUTTON 5: LOCALIZAÇÃO (Ubicación) -->
+                <button onclick="openModal('locationModal')" class="pill-button w-full py-2.5 px-3 flex items-center justify-between group">
+                    <div class="icon-badge w-11 h-11 rounded-full flex items-center justify-center text-white text-lg flex-shrink-0">
+                        <i class="fa-solid fa-location-dot text-lg"></i>
+                    </div>
+                    <span class="flex-grow text-center text-sm font-semibold tracking-wider text-[#69332c] group-hover:text-[#8a4840] uppercase pr-4">
+                        Ubicación
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-xs text-[#c48c83] opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+                </button>
+
+                <!-- WHATSAPP DIRECT ACTION -->
+                <a href="https://wa.me/528100000000?text=¡Hola%20Diana!%20Me%20gustaría%20agendar%20una%20cita." 
+                   target="_blank" 
+                   class="pill-button w-full py-2.5 px-3 flex items-center justify-between group bg-emerald-50/80 border-emerald-300">
+                    <div class="w-11 h-11 rounded-full flex items-center justify-center text-white text-lg flex-shrink-0 bg-gradient-to-br from-emerald-500 to-teal-700 shadow-md">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                    </div>
+                    <span class="flex-grow text-center text-sm font-semibold tracking-wider text-teal-900 group-hover:text-emerald-700 uppercase pr-4">
+                        WhatsApp Directo
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-xs text-emerald-600 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="text-center mt-8 px-6">
+            <p class="text-[10px] text-[#a8736b] tracking-widest font-light">
+                © <span id="year"></span> DIANA SANTACRUZ NAILS. <br> TODOS LOS DERECHOS RESERVADOS.
+            </p>
+            <div class="mt-2 flex items-center justify-center space-x-1.5 text-[11px] text-[#7d443a]">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Atención previa cita</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== MODALS SECTION ==================== -->
+    
+
+    <!-- 1. AGENDAMENTO MODAL -->
+    <div id="bookingModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-300">
+        <div class="bg-[#fdf8f6] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#e8c4bc] max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4 border-b border-[#ebd2cb] pb-3">
+                <div class="flex items-center space-x-2">
+                    <div class="icon-badge w-8 h-8 rounded-full flex items-center justify-center text-white text-xs">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <h3 class="font-serif-title text-xl font-bold text-[#69332c]">Agendar Cita</h3>
+                </div>
+                <button onclick="closeModal('bookingModal')" class="text-gray-400 hover:text-[#69332c] p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <form id="bookingForm" onsubmit="handleBooking(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block text-[#69332c] font-medium mb-1">Nombre Completo</label>
+                    <input type="text" required placeholder="Escribe tu nombre" class="w-full p-3 rounded-xl border border-[#e2b3aa] bg-white focus:outline-none focus:ring-2 focus:ring-[#c48c83]">
+                </div>
+
+                <div>
+                    <label class="block text-[#69332c] font-medium mb-1">Teléfono / WhatsApp</label>
+                    <input type="tel" required placeholder="(81) 0000-0000" class="w-full p-3 rounded-xl border border-[#e2b3aa] bg-white focus:outline-none focus:ring-2 focus:ring-[#c48c83]">
+                </div>
+
+                <div>
+                    <label class="block text-[#69332c] font-medium mb-1">Selecciona el Servicio</label>
+                    <select required class="w-full p-3 rounded-xl border border-[#e2b3aa] bg-white focus:outline-none focus:ring-2 focus:ring-[#c48c83] text-gray-700">
+                        <option value="">Elige una opción...</option>
+                        <option value="Esculpido en Gel Escultural">Uña Escultural - $680 MXN</option>
+                        <option value="Baño de Gel / Blindaje">Gelish - $450 MXN</option>
+                        <option value="Mantenimiento de Gel">Mantenimiento de Gel - $400 MXN</option>
+                        <option value="Esmaltado Semipermanente">Esmaltado Semipermanente en Gel - $350 MXN</option>
+                        <option value="Spa de Pies + Manicura">Spa de Pies + Manicura - $500 MXN</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[#69332c] font-medium mb-1">Fecha Deseada</label>
+                        <input type="date" required class="w-full p-3 rounded-xl border border-[#e2b3aa] bg-white focus:outline-none focus:ring-2 focus:ring-[#c48c83] text-gray-700">
+                    </div>
+                    <div>
+                        <label class="block text-[#69332c] font-medium mb-1">Horario Preferido</label>
+                        <select required class="w-full p-3 rounded-xl border border-[#e2b3aa] bg-white focus:outline-none focus:ring-2 focus:ring-[#c48c83] text-gray-700">
+                            <option value="09:00 am">09:00 am</option>
+                            <option value="11:00 am">11:00 am</option>
+                            <option value="02:00 pm">02:00 pm</option>
+                            <option value="04:00 pm">04:00 pm</option>
+                            <option value="06:00 pm">06:00 pm</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[#69332c] font-medium mb-1">Notas / Diseño o Nail Art deseado</label>
+                    <textarea rows="2" placeholder="Ej: Me gustaría diseño con punta francesa, cristales o efecto espejo" class="w-full p-3 rounded-xl border border-[#e2b3aa] bg-white focus:outline-none focus:ring-2 focus:ring-[#c48c83]"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 mt-2 text-white font-semibold rounded-xl bg-gradient-to-r from-[#8a4840] via-[#c48c83] to-[#7d443a] shadow-lg hover:brightness-105 transition-all text-sm uppercase tracking-wider">
+                    Confirmar por WhatsApp <i class="fa-brands fa-whatsapp ml-1 text-base"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. SERVIÇOS & PREÇOS MODAL -->
+    <div id="servicesModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-[#fdf8f6] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#e8c4bc] max-h-[85vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4 border-b border-[#ebd2cb] pb-3">
+                <div class="flex items-center space-x-2">
+                    <div class="icon-badge w-8 h-8 rounded-full flex items-center justify-center text-white text-xs">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <h3 class="font-serif-title text-xl font-bold text-[#69332c]">Menú de Servicios</h3>
+                </div>
+                <button onclick="closeModal('servicesModal')" class="text-gray-400 hover:text-[#69332c] p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <div class="p-3 bg-white rounded-2xl border border-[#f0d4cd] flex justify-between items-center shadow-sm">
+                    <div>
+                        <h4 class="font-semibold text-sm text-[#69332c]">Uñas Esculturales</h4>
+                        <p class="text-[11px] text-gray-500">Técnica brasileña de alta durabilidad y apariencia ultra natural.</p>
+                    </div>
+                    <span class="font-bold text-sm text-[#8a4840] bg-[#fbe3dc] px-2.5 py-1 rounded-lg">$680</span>
+                </div>
+
+                <div class="p-3 bg-white rounded-2xl border border-[#f0d4cd] flex justify-between items-center shadow-sm">
+                    <div>
+                        <h4 class="font-semibold text-sm text-[#69332c]">Gelish</h4>
+                        <p class="text-[11px] text-gray-500">Capa protectora de gel sobre uña natural para evitar quiebres.</p>
+                    </div>
+                    <span class="font-bold text-sm text-[#8a4840] bg-[#fbe3dc] px-2.5 py-1 rounded-lg">$450</span>
+                </div>
+
+                <div class="p-3 bg-white rounded-2xl border border-[#f0d4cd] flex justify-between items-center shadow-sm">
+                    <div>
+                        <h4 class="font-semibold text-sm text-[#69332c]">Esmaltado Semipermanente</h4>
+                        <p class="text-[11px] text-gray-500">Brillo intenso y curado en lámpara LED con duración de más de 20 días.</p>
+                    </div>
+                    <span class="font-bold text-sm text-[#8a4840] bg-[#fbe3dc] px-2.5 py-1 rounded-lg">$350</span>
+                </div>
+
+                <div class="p-3 bg-white rounded-2xl border border-[#f0d4cd] flex justify-between items-center shadow-sm">
+                    <div>
+                        <h4 class="font-semibold text-sm text-[#69332c]">Diseño & Nail Art</h4>
+                        <p class="text-[11px] text-gray-500">Encapsulados, Babyboomer, mano alzada, Cristales Swarovski y Glitter.</p>
+                    </div>
+                    <span class="font-bold text-sm text-[#8a4840] bg-[#fbe3dc] px-2.5 py-1 rounded-lg">Desde $50</span>
+                </div>
+            </div>
+
+            <button onclick="closeModal('servicesModal'); openModal('bookingModal')" class="w-full py-3 mt-5 text-white font-semibold rounded-xl bg-[#8a4840] hover:bg-[#69332c] transition-all text-xs uppercase tracking-wider">
+                Quiero Agendar Ahora
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. GALERIA DE FOTOS MODAL -->
+    <div id="galleryModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-[#fdf8f6] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#e8c4bc] max-h-[85vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4 border-b border-[#ebd2cb] pb-3">
+                <div class="flex items-center space-x-2">
+                    <div class="icon-badge w-8 h-8 rounded-full flex items-center justify-center text-white text-xs">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <h3 class="font-serif-title text-xl font-bold text-[#69332c]">Galería de Trabajos</h3>
+                </div>
+                <button onclick="closeModal('galleryModal')" class="text-gray-400 hover:text-[#69332c] p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=400&auto=format&fit=crop" 
+                     class="rounded-2xl h-36 w-full object-cover shadow-sm hover:opacity-90 transition" alt="Nail Art 1"
+                     onerror="this.src='https://placehold.co/300x300/e8c4bc/7d443a?text=Diseño+de+Uñas+1'">
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=400&auto=format&fit=crop" 
+                     class="rounded-2xl h-36 w-full object-cover shadow-sm hover:opacity-90 transition" alt="Nail Art 2"
+                     onerror="this.src='https://placehold.co/300x300/e8c4bc/7d443a?text=Diseño+de+Uñas+2'">
+                <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=400&auto=format&fit=crop" 
+                     class="rounded-2xl h-36 w-full object-cover shadow-sm hover:opacity-90 transition" alt="Nail Art 3"
+                     onerror="this.src='https://placehold.co/300x300/e8c4bc/7d443a?text=Diseño+de+Uñas+3'">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=400&auto=format&fit=crop" 
+                     class="rounded-2xl h-36 w-full object-cover shadow-sm hover:opacity-90 transition" alt="Nail Art 4"
+                     onerror="this.src='https://placehold.co/300x300/e8c4bc/7d443a?text=Diseño+de+Uñas+4'">
+            </div>
+            <p class="text-center text-[11px] text-gray-500 mt-4">¡Encuentra más fotos y diseños diarios en nuestro Instagram!</p>
+        </div>
+    </div>
+
+    <!-- 4. SOCIAL MEDIA MODAL -->
+    <div id="socialModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-[#fdf8f6] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#e8c4bc]">
+            <div class="flex justify-between items-center mb-4 border-b border-[#ebd2cb] pb-3">
+                <div class="flex items-center space-x-2">
+                    <div class="icon-badge w-8 h-8 rounded-full flex items-center justify-center text-white text-xs">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </div>
+                    <h3 class="font-serif-title text-xl font-bold text-[#69332c]">Redes Sociales</h3>
+                </div>
+                <button onclick="closeModal('socialModal')" class="text-gray-400 hover:text-[#69332c] p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <a href="https://facebook.com" target="_blank" class="p-3 bg-white rounded-2xl border border-[#f0d4cd] flex items-center space-x-3 shadow-sm hover:bg-[#fbe5e1] transition">
+                    <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-sm text-gray-800">Facebook Oficial</h4>
+                        <p class="text-xs text-gray-500">@dianasantacruznails</p>
+                    </div>
+                </a>
+
+                <a href="https://instagram.com" target="_blank" class="p-3 bg-white rounded-2xl border border-[#f0d4cd] flex items-center space-x-3 shadow-sm hover:bg-[#fbe5e1] transition">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-yellow-500 via-pink-600 to-purple-600 text-white flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-sm text-gray-800">Instagram</h4>
+                        <p class="text-xs text-gray-500">@dianasantacruz_nails</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. LOCALIZAÇÃO MODAL -->
+    <div id="locationModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-[#fdf8f6] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#e8c4bc]">
+            <div class="flex justify-between items-center mb-4 border-b border-[#ebd2cb] pb-3">
+                <div class="flex items-center space-x-2">
+                    <div class="icon-badge w-8 h-8 rounded-full flex items-center justify-center text-white text-xs">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="font-serif-title text-xl font-bold text-[#69332c]">Nuestra Ubicación</h3>
+                </div>
+                <button onclick="closeModal('locationModal')" class="text-gray-400 hover:text-[#69332c] p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white p-3.5 rounded-2xl border border-[#f0d4cd] text-xs space-y-1">
+                    <p class="font-semibold text-[#69332c] text-sm"><i class="fa-solid fa-store mr-1 text-[#c48c83]"></i> Studio Diana Santacruz</p>
+                    <p class="text-gray-600">Av. Concordia S/N - Local 8</p>
+                    <p class="text-gray-600">Col. Mision de San Jose, Apodaca, Nuevo León.</p>
+                    <p class="text-gray-500 pt-1"><i class="fa-regular fa-clock mr-1"></i> Martes a Sábado: 9:00 am a 7:00 pm</p>
+                </div>
+
+                <!-- Interactive Google Map Placeholder Frame -->
+                <div class="rounded-2xl overflow-hidden border border-[#e8c4bc] h-44 bg-gray-200 relative">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3461.5640894981525!2d-100.23847732475653!3d25.785680977336913!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8662ed67574beba9%3A0x68082caa67f8b217!2sModatelas%20Apodaca!5e1!3m2!1ses-419!2smx!4v1784937741870!5m2!1ses-419!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>"""
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+
+                <a href="https://maps.app.goo.gl/J8bcMuoBVskVhiGbA" target="_blank" class="block text-center w-full py-3 text-white font-semibold rounded-xl bg-[#8a4840] hover:bg-[#69332c] transition-all text-xs uppercase tracking-wider">
+                    <i class="fa-solid fa-diamond-turn-right mr-1.5"></i> Abrir en Google Maps
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT CONTROLLERS -->
+    <script>
+        // Set dynamic current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Modal opening helper
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if(modal) {
+                modal.classList.remove('hidden');
+            }
+        }
+
+        // Modal closing helper
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if(modal) {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // Close modal when clicking outside box
+        window.onclick = function(event) {
+            const modals = ['bookingModal', 'servicesModal', 'galleryModal', 'socialModal', 'locationModal'];
+            modals.forEach(id => {
+                const modal = document.getElementById(id);
+                if (event.target === modal) {
+                    modal.classList.add('hidden');
+                }
+            });
+        };
+
+        // Handle appointment submission and redirect to WhatsApp
+        function handleBooking(event) {
+            event.preventDefault();
+            const inputs = event.target.querySelectorAll('input, select, textarea');
+            const name = inputs[0].value;
+            const phone = inputs[1].value;
+            const service = inputs[2].value;
+            const date = inputs[3].value;
+            const time = inputs[4].value;
+            const notes = inputs[5].value;
+
+            const text = `¡Hola Camila! Me gustaría agendar una cita:%0A%0A` +
+                         `*Nombre:* ${encodeURIComponent(name)}%0A` +
+                         `*Teléfono:* ${encodeURIComponent(phone)}%0A` +
+                         `*Servicio:* ${encodeURIComponent(service)}%0A` +
+                         `*Fecha:* ${encodeURIComponent(date)} a las ${encodeURIComponent(time)}%0A` +
+                         (notes ? `*Notas:* ${encodeURIComponent(notes)}` : '');
+
+            window.open(`https://wa.me/528100000000?text=${text}`, '_blank');
+            closeModal('bookingModal');
+        }
+    </script>
+</body>
+</html>
